@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토론 면접 연습판</title>
+<style>
+  :root{
+    --navy:#14213D; --sky:#3D7BF7; --sky2:#2556D9; --coral:#FF6B4A; --ink:#1F2A44; --muted:#5B6782;
+    --s1:#3D7BF7; --s2:#8B5CF6; --s3:#F08A24; --s4:#22A06B; --s5:#D9A400;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
+    color:var(--ink);background:linear-gradient(160deg,#9EC5F4 0%,#C9DBF5 45%,#F6D3C2 100%);-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:8px 8px 6px;display:flex;flex-direction:column;gap:7px;min-height:100%}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .title{font-weight:800;font-size:15px;color:var(--navy);letter-spacing:-.3px;white-space:nowrap}
+  .seg{display:flex;background:rgba(255,255,255,.55);border-radius:999px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--navy);padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .seg button.on{background:var(--navy);color:#fff}
+  .card{background:rgba(255,255,255,.88);border-radius:16px;padding:11px;box-shadow:0 8px 22px rgba(20,33,61,.12);display:flex;flex-direction:column;gap:8px}
+  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .meta{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+  .tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;background:#EEF3FC;color:var(--navy);white-space:nowrap}
+  .tag.type{background:var(--navy);color:#fff}
+  .q{font-size:15px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.3px;word-break:keep-all}
+  .opts{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:stretch}
+  .opt{border-radius:10px;padding:7px 9px;font-size:12.5px;font-weight:700;background:#F2F5FA;color:#8A94AA;border:2px solid transparent;word-break:keep-all;line-height:1.3}
+  .opt.mine{background:#FFF4EF;color:var(--coral);border-color:var(--coral)}
+  .opt.mine::before{content:"내 입장 ✋";font-size:10.5px;display:block;margin-bottom:1px}
+  .hint{font-size:12.5px;background:#F0F7F2;border-radius:10px;padding:8px 10px;line-height:1.45;word-break:keep-all}
+  .btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:10px;transition:transform .1s}
+  .btn:active{transform:scale(.96)}
+  .btn.main{background:linear-gradient(135deg,var(--sky) 0%,var(--sky2) 100%);color:#fff;box-shadow:0 6px 14px rgba(61,123,247,.3);font-size:14.5px;padding:11px 12px;width:100%}
+  .btn.mini{background:#EEF3FC;color:var(--navy);font-size:11.5px;padding:6px 8px;white-space:nowrap}
+  .btn.ghost{background:#F2F5FA;color:var(--navy);font-size:13px;padding:8px 4px}
+  .btn:disabled{opacity:.35;cursor:default}
+  .divider{height:1px;background:rgba(20,33,61,.08);margin:1px 0}
+  .steps{display:flex;gap:3px}
+  .dot{flex:1;height:5px;border-radius:99px;background:#E3E8F1}
+  .stage-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .stage-name{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px;min-width:0}
+  .badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:800}
+  .stage-desc{font-size:11.5px;color:var(--muted);font-weight:600}
+  .timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;color:var(--navy)}
+  .timer.end{color:var(--coral);animation:blink .6s ease 3}
+  @keyframes blink{50%{opacity:.25}}
+  .bar{height:5px;background:#E8EDF5;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:100%;transform-origin:left;transition:transform .25s linear}
+  .phrase{border-radius:12px;padding:9px 10px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+  .phrase .txt{font-size:14px;font-weight:800;line-height:1.4;word-break:keep-all}
+  .phrase .lbl{font-size:10.5px;font-weight:800;opacity:.7;display:block;margin-bottom:2px}
+  .mission{border-radius:12px;padding:7px 10px;background:#FFF1F1;color:#B42318;font-size:12px;font-weight:700;line-height:1.4;word-break:keep-all}
+  .ctrl{display:grid;grid-template-columns:1fr 1.3fr 1fr 1.3fr;gap:5px}
+  .end-msg{font-size:11.5px;color:var(--coral);font-weight:700;min-height:14px;text-align:center}
+  .intro{font-size:13px;line-height:1.55;color:var(--ink);word-break:keep-all}
+  .intro b{color:var(--navy)}
+  .check label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#F5F8FD;margin-bottom:5px;font-size:13px;font-weight:700;cursor:pointer;word-break:keep-all;line-height:1.35}
+  .check input{flex:none;width:16px;height:16px;margin-top:1px;accent-color:var(--sky)}
+  .result{font-size:13.5px;font-weight:800;color:var(--navy);text-align:center;min-height:18px}
+  .foot{text-align:center;font-size:10px;color:var(--navy);opacity:.6;font-weight:600;margin-top:auto}
+  .hidden{display:none !important}
+  @media (min-width:520px){
+    .q{font-size:17px}.title{font-size:16px}.phrase .txt{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="title">🗣️ 토론 연습판</div>
+    <div class="seg" id="seg"></div>
+  </div>
+
+  <div class="card">
+    <!-- 시작 화면 -->
+    <div id="idle">
+      <div class="intro">
+        <b>🎲 기출 주제 뽑기</b> → <b>▶ 시작</b> 누르고 소리 내어 말하기 → <b>다음 ▶</b>으로 5단계 진행 → <b>✅ 태도 체크</b>
+      </div>
+    </div>
+
+    <!-- 주제 -->
+    <div id="topic" class="hidden" style="display:flex;flex-direction:column;gap:8px">
+      <div class="meta-row">
+        <div class="meta" id="meta"></div>
+        <button class="btn mini" id="redraw">🎲 다른 주제</button>
+      </div>
+      <div class="q" id="q"></div>
+      <div id="stance"></div>
+    </div>
+
+    <button class="btn main" id="draw">🎲 기출 주제 뽑기</button>
+
+    <!-- 연습 -->
+    <div id="practice" class="hidden" style="display:flex;flex-direction:column;gap:7px">
+      <div class="divider"></div>
+      <div class="steps" id="dots"></div>
+      <div class="stage-row">
+        <div>
+          <div class="stage-name"><span class="badge" id="sbadge">1</span><span id="sname"></span></div>
+          <div class="stage-desc" id="sdesc"></div>
+        </div>
+        <div class="timer" id="timer">1:00</div>
+      </div>
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="phrase" id="phrase">
+        <div><span class="lbl">🎙️ 추천 말투</span><span class="txt" id="ptxt"></span></div>
+        <button class="btn mini" id="reph" aria-label="다른 말투 보기">🔄</button>
+      </div>
+      <div class="mission" id="mission"></div>
+      <div class="ctrl">
+        <button class="btn ghost" id="prev">◀ 이전</button>
+        <button class="btn ghost" id="play">▶ 시작</button>
+        <button class="btn ghost" id="reset">↺</button>
+        <button class="btn ghost" id="next">다음 ▶</button>
+      </div>
+      <div class="end-msg" id="endmsg"></div>
+    </div>
+
+    <!-- 태도 체크 -->
+    <div id="checkcard" class="hidden" style="display:flex;flex-direction:column;gap:6px">
+      <div class="divider"></div>
+      <div class="stage-name">✅ 오늘 토론, 이 태도를 지켰나요?</div>
+      <div class="check" id="check"></div>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <div class="foot">© 비행기모드 · @airplanemode_speech · 무단 복제 및 배포 금지</div>
+</div>
+
+<script>
+const QS = [
+  {t:'pro', q:'여행할 때 유명 관광지 위주로 일정을 짜는 것이 좋은가, 새로운 장소에서 다양한 활동을 하는 것이 좋은가?', a:'진에어', w:'2025 하반기', o:['유명 관광지 위주','새로운 장소·다양한 활동']},
+  {t:'pro', q:'외계인은 존재하는가, 존재하지 않는가?', a:'진에어', w:'2026 후기', o:['존재한다','존재하지 않는다']},
+  {t:'pro', q:'객실승무원에게 더 적합한 MBTI 성향은 T·J인가, F·P인가?', a:'진에어', w:'2024 상반기', o:['T·J 성향','F·P 성향']},
+  {t:'pro', q:'객실승무원이 유니폼을 입은 모습을 SNS에 올리는 것은 회사 홍보에 도움이 되는가, 아니면 제한이 필요한가?', a:'진에어', w:'2024 상반기', o:['홍보에 도움이 된다','제한이 필요하다']},
+  {t:'pro', q:'비상구열 좌석을 유상 판매해야 하는가, 아니면 군인·소방관·경찰관에게 우선 배정해야 하는가?', a:'진에어', w:'2024 상반기', o:['유상 판매','군인·소방관·경찰관 우선']},
+  {t:'pro', q:'노키즈존 운영에 찬성하는가, 반대하는가?', a:'진에어', w:'2024', o:['찬성','반대']},
+  {t:'pro', q:'회식은 업무의 연장이므로 참여해야 하는가, 아니면 퇴근 후 자유시간이므로 참여하지 않아도 되는가?', a:'에어부산', w:'2026 하반기', o:['참여해야 한다','참여 안 해도 된다']},
+  {t:'pro', q:'리더에게 더 필요한 덕목은 카리스마와 결단력인가, 소통과 공감 능력인가?', a:'에어부산', w:'2026 하반기', o:['카리스마·결단력','소통·공감 능력']},
+  {t:'pro', q:'현금을 받지 않는 매장(노캐시존) 도입에 찬성하는가, 반대하는가?', a:'에어부산', w:'2026', o:['찬성','반대']},
+  {t:'pro', q:'의사소통에서 언어적 표현과 비언어적 표현 중 무엇이 더 중요한가?', a:'에어부산', w:'2025 하반기', o:['언어적 표현','비언어적 표현']},
+  {t:'pro', q:'기내에서 앞좌석 승객이 등받이를 뒤로 젖혀도 되는가?', a:'에어로케이', w:'2024 상반기', o:['젖혀도 된다','젖히면 안 된다']},
+  {t:'pro', q:'조직에 직급이 필요한가?', a:'에어로케이', w:'2025 후기', o:['필요하다','필요 없다']},
+  {t:'sit', q:'MZ세대에게 워라밸은 어떤 의미인가?', a:'에어로케이', w:'2026 상반기'},
+  {t:'sit', q:'정기평가를 앞두고 팀원 간 경쟁이 과열됐다. 리더라면 어떤 피드백을 주고, 무엇을 기준으로 평가하겠는가?', a:'이스타항공', w:'2026.06'},
+  {t:'sit', q:'영업 중인 대형마트에 정전이 발생했다면 직원들은 무엇부터 하고 어떻게 대응해야 하는가?', a:'이스타항공', w:'2025 상반기'},
+  {t:'sit', q:'기내 서비스가 지연된다면 객실승무원 팀은 어떻게 대응해야 하는가?', a:'이스타항공', w:'2025 상반기'},
+  {t:'sit', q:'쇼핑몰에 정전이 발생했다면 고객에게 어떤 내용을 어떤 순서로 안내해야 하는가?', a:'이스타항공', w:'2025 상반기'},
+  {t:'sit', q:'직장 내 세대 간 갈등을 줄이려면 어떤 해결책이 필요한가?', a:'이스타항공', w:'모의전형', ref:true},
+  {t:'sit', q:'백화점에서 고객이 아이를 잃어버렸다고 도움을 요청한다면 어떻게 대응하겠는가?', a:'이스타항공', w:'2026 자료', ref:true},
+  {t:'sit', q:'서점에서 절도가 의심되는 상황을 발견한다면 어떻게 대응하겠는가?', a:'이스타항공', w:'2026 자료', ref:true},
+  {t:'sit', q:'카페 손님이 음료를 모두 마신 뒤 환불을 요청한다면 어떻게 응대하겠는가?', a:'이스타항공', w:'개별면접 후기', ref:true}
+];
+const STAGES = [
+  {n:'입장 밝히기', d:'내 입장과 방향 밝히기', sec:60, c:'var(--s1)', bg:'#EAF1FF',
+   p:['"명확히 하고 싶은 점은 ~입니다."','"차차 논거를 전개해 나가도록 하겠습니다."','"~에 근간하고 있습니다."','"~은(는) 당위적인 논제라고 생각하는 것입니다."']},
+  {n:'논거 펼치기', d:'근거로 주장 키우기', sec:60, c:'var(--s2)', bg:'#F3EEFF',
+   p:['"제가 추론하고 싶은 것은 ~입니다."','"~에도 도움이 된다는 점을 밝히고 싶습니다."','"~하는 점에 주목할 수밖에 없습니다."','"~ 위기의 근본적인 해법은 ~입니다."','"~ 부분이 선행되어야 합니다."','"우리는 무엇을 위해 ~해야 하는지 고민해 봐야 합니다."','"첨언하겠습니다."','"~을(를) 짚어드리겠습니다."']},
+  {n:'반박 · 질문', d:'빈틈을 정중하게 짚기', sec:45, c:'var(--s3)', bg:'#FFF3E6',
+   p:['"~측에서는 ~라는 말씀을 해 주셨지만, ~"','"~은(는) 논거로 보기에는 부족하다고 말씀드리고 싶습니다."','"~은(는) 근거가 되지는 못한다는 점 말씀드리고 싶습니다."','"~은(는) 적합한 예시가 아니라는 점 강조드리고 싶습니다."','"~(으)로 해소되는 것은 아닙니다."','"~라는 본질적인 의문을 제기하는 것입니다."','"~인지 여쭙고 싶습니다."','"이 부분에 대한 우려점도 답변을 요청드리고 싶습니다."','"~측이 추가적으로 입증해야 한다고 말씀드리고 싶습니다."','"당위성을 추가로 입증해 주시면 감사하겠습니다."','"한 번만 더 짚고 넘어가고 싶습니다."']},
+  {n:'동의 · 보완', d:'인정하고 내 생각 더하기', sec:30, c:'var(--s4)', bg:'#E9F7F0',
+   p:['"~에 동의하실 것 같은데요."','"저희도 이에 동의합니다. 다만, ~"']},
+  {n:'발언 마무리', d:'깔끔하게 정리하기', sec:30, c:'var(--s5)', bg:'#FFF8DB',
+   p:['"토론 내내 꾸준히 입증드렸다는 점 짚어드리고 싶습니다."','"발언 마무리하겠습니다."','"발언 마칩니다."']}
+];
+const MISSIONS = [
+  '😊 발언 전에 "잘 들었습니다."로 먼저 시작해 보세요.',
+  '😊 상대 발언이 끝나면 "좋은 답변 감사합니다."를 먼저 말해 보세요.',
+  '😊 "잘 짚어 주셨습니다."로 상대를 인정한 뒤 내 의견을 이어 보세요.',
+  '😊 상대가 말하는 동안 끝까지 미소 지으며 고개를 끄덕여 보세요.',
+  '😊 아직 말하지 못한 지원자에게 발언 기회를 넘겨 보세요.',
+  '😊 이기려고 목소리를 높이지 말고, 차분한 톤을 끝까지 지켜 보세요.'
+];
+const CHECKS = [
+  '😊 미소 지으며 끝까지 들었다',
+  '🙏 존중의 한마디를 먼저 했다',
+  '🤝 의견을 못 낸 사람을 챙겼다',
+  '🧊 감정적인 말을 하지 않았다'
+];
+const $ = id => document.getElementById(id);
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+let filter='all', cur=null, mine=0, step=0, left=0, timer=null, phraseIdx={}, lastQ=-1;
+
+function renderSeg(){
+  $('seg').innerHTML='';
+  [['all','전체'],['pro','⚖️ 찬반'],['sit','🧩 상황']].forEach(([k,l])=>{
+    const b=document.createElement('button'); b.textContent=l; if(filter===k) b.className='on';
+    b.onclick=()=>{ filter=k; renderSeg(); if(cur) drawTopic(); };
+    $('seg').appendChild(b);
+  });
+}
+function drawTopic(){
+  const pool = QS.map((q,i)=>i).filter(i=> filter==='all' || QS[i].t===filter);
+  let i = pick(pool); if(pool.length>1){ while(i===lastQ) i = pick(pool); }
+  lastQ=i; cur=QS[i]; mine=Math.floor(Math.random()*2);
+  $('meta').innerHTML='';
+  [[cur.t==='pro'?'⚖️ 찬반':'🧩 상황','type'],[cur.a,''],[cur.w,'']].concat(cur.ref?[['참고','']]:[])
+    .forEach(([txt,cls])=>{ const s=document.createElement('span'); s.className='tag '+cls; s.textContent=txt; $('meta').appendChild(s); });
+  $('q').textContent=cur.q;
+  renderStance();
+  show('idle',false); show('draw',false); show('topic',true); show('practice',true); show('checkcard',false);
+  step=0; phraseIdx={}; loadStep();
+}
+function renderStance(){
+  const box=$('stance'); box.innerHTML='';
+  if(cur.t==='pro'){
+    const opts=document.createElement('div'); opts.className='opts';
+    cur.o.forEach((o,k)=>{ const d=document.createElement('div'); d.className='opt'+(k===mine?' mine':''); d.textContent=o; opts.appendChild(d); });
+    const sw=document.createElement('button'); sw.className='btn mini'; sw.textContent='🔁'; sw.setAttribute('aria-label','입장 바꾸기');
+    sw.onclick=()=>{ mine=1-mine; renderStance(); };
+    opts.appendChild(sw); box.appendChild(opts);
+  } else {
+    const h=document.createElement('div'); h.className='hint';
+    h.innerHTML='🧩 정답을 겨루기보다, 팀원과 <b>우선순위</b>를 정해 해결책을 함께 만들어요.';
+    box.appendChild(h);
+  }
+}
+function loadStep(){
+  stopTimer();
+  const s=STAGES[step];
+  $('dots').innerHTML='';
+  STAGES.forEach((st,k)=>{ const d=document.createElement('div'); d.className='dot'; if(k<=step) d.style.background=st.c; $('dots').appendChild(d); });
+  $('sbadge').textContent=step+1; $('sbadge').style.background=s.c;
+  $('sname').textContent=s.n; $('sdesc').textContent=s.d+' · '+s.sec+'초';
+  $('phrase').style.background=s.bg;
+  if(phraseIdx[step]===undefined) phraseIdx[step]=Math.floor(Math.random()*s.p.length);
+  $('ptxt').textContent=s.p[phraseIdx[step]];
+  $('mission').textContent=pick(MISSIONS);
+  left=s.sec; renderTime(); $('barfill').style.background=s.c;
+  $('timer').classList.remove('end'); $('endmsg').textContent='';
+  $('prev').disabled = step===0;
+  $('next').textContent = step===STAGES.length-1 ? '끝 ✅' : '다음 ▶';
+}
+function renderTime(){
+  const s=STAGES[step];
+  $('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  $('barfill').style.transform='scaleX('+(left/s.sec)+')';
+}
+function startTimer(){
+  if(timer) return;
+  if(left<=0){ left=STAGES[step].sec; $('timer').classList.remove('end'); $('endmsg').textContent=''; }
+  $('play').textContent='⏸ 멈춤';
+  timer=setInterval(()=>{
+    left--; renderTime();
+    if(left<=0){ stopTimer(); $('timer').classList.add('end');
+      $('endmsg').textContent = step===STAGES.length-1 ? '⏰ 시간 끝! 끝 ✅을 눌러 태도를 체크해요' : '⏰ 시간 끝! 다음 단계로 넘어가요'; }
+  },1000);
+}
+function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } $('play').textContent='▶ 시작'; }
+function showCheck(){
+  stopTimer(); show('practice',false); show('checkcard',true);
+  $('check').innerHTML=''; $('result').textContent='';
+  CHECKS.forEach(c=>{ const l=document.createElement('label'); const i=document.createElement('input'); i.type='checkbox'; i.onchange=scoreCheck; l.append(i, document.createTextNode(c)); $('check').appendChild(l); });
+  scoreCheck();
+}
+function scoreCheck(){
+  const n=[...document.querySelectorAll('#check input')].filter(i=>i.checked).length;
+  const msg=['하나씩 체크해 보세요 🙂','좋은 시작이에요 🙂','절반 성공! 다음엔 더 챙겨 봐요 ✨','거의 다 왔어요 💪','부드러움 만점! ✈️'];
+  $('result').textContent=n+' / '+CHECKS.length+' · '+msg[n];
+}
+$('draw').onclick=drawTopic; $('redraw').onclick=drawTopic;
+$('play').onclick=()=>{ timer?stopTimer():startTimer(); };
+$('reset').onclick=()=>{ stopTimer(); left=STAGES[step].sec; renderTime(); $('timer').classList.remove('end'); $('endmsg').textContent=''; };
+$('prev').onclick=()=>{ if(step>0){ step--; loadStep(); } };
+$('next').onclick=()=>{ if(step<STAGES.length-1){ step++; loadStep(); } else showCheck(); };
+$('reph').onclick=()=>{ const s=STAGES[step]; if(s.p.length>1){ let k=phraseIdx[step]; while(k===phraseIdx[step]) k=Math.floor(Math.random()*s.p.length); phraseIdx[step]=k; } $('ptxt').textContent=s.p[phraseIdx[step]]; };
+renderSeg();
+</script>
+</body>
+</html>
