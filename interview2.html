@@ -77,6 +77,7 @@
   .qbox{position:relative;padding:14px 20px 18px;min-height:124px;display:flex;flex-direction:column;justify-content:center}
   .q{font-size:21px;font-weight:800;line-height:1.42;color:var(--navy);word-break:keep-all;letter-spacing:-.01em}
   .q.idle{color:var(--muted);font-weight:700;font-size:17px}
+  .q.long{font-size:18px;line-height:1.38}
   .q.spin{animation:roll .09s linear;filter:blur(.6px);color:#9AA4B8}
   @keyframes roll{from{transform:translateY(-10px);opacity:.2}to{transform:translateY(0);opacity:1}}
   .q.land{animation:land .55s cubic-bezier(.2,1.4,.4,1)}
@@ -133,6 +134,7 @@
     .qbox{padding:10px 14px 12px;min-height:92px}
     .q{font-size:17px;line-height:1.4}
     .q.idle{font-size:15px}
+    .q.long{font-size:15px;line-height:1.36}
     .sub{font-size:12.5px;margin-top:4px}
     .tipbtn{margin-top:8px;font-size:12px;padding:5px 9px}
     .perf{margin:0 12px}
@@ -143,9 +145,25 @@
     .foot{font-size:10.5px}
     .foot .kbd{display:none}
   }
+
+  /* fit-to-embed: 노션 임베드 높이에 맞춰 스크롤 없이 보이도록 */
+  #fit{height:100%;overflow:hidden;position:relative}
+  #fit.scroll{height:auto;overflow:visible}
+  @media (max-height:460px){
+    .cloud{display:none}
+    .wrap{padding-block:8px}
+    .top{margin-bottom:6px}
+    .chips{padding-bottom:6px}
+    .strip{display:none}
+    .route{padding:8px 14px 0;gap:8px}
+    .meta{padding:0 14px 0}
+    .qbox{min-height:74px;padding:6px 14px 10px}
+    .stub{padding:9px 12px 9px;gap:7px}
+    .btn{padding:10px 12px}
+  }
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 </style>
-<div class="wrap">
+<div id="fit"><div class="wrap">
   <span class="cloud c1"></span><span class="cloud c2"></span>
   <div class="toast" id="toast"></div>
   <div class="top">
@@ -192,6 +210,7 @@
   </div>
 </div>
 
+</div>
 <script>
 const DATA = {"parts": [{"emoji": "🙋‍♀️", "tab": "나에 대해"}, {"emoji": "🎯", "tab": "꿈·직무"}, {"emoji": "🏢", "tab": "회사"}, {"emoji": "💡", "tab": "아이디어"}, {"emoji": "🤝", "tab": "팀워크·상황"}, {"emoji": "🗣", "tab": "토론·시사"}, {"emoji": "🌏", "tab": "영어"}], "qs": [{"n": 1, "p": 0, "s": "성격·가치관", "q": "다수결의 의견을 따르는 편인가요, 개인의 의견을 중시하는 편인가요?", "sub": "", "k": true, "tip": ""}, {"n": 2, "p": 0, "s": "성격·가치관", "q": "자신의 콤플렉스는 무엇인가요?", "sub": "", "k": false, "tip": "🔁 10월·11월 두 번 나온 빈출 질문"}, {"n": 3, "p": 0, "s": "성격·가치관", "q": "성공이란 뭐라고 생각하세요?", "sub": "", "k": true, "tip": "⭐ 영어 답변도 준비하기 (외항사 기출)"}, {"n": 4, "p": 0, "s": "성격·가치관", "q": "역량검사로 나온 본인의 장단점을 얘기해 보세요.", "sub": "", "k": true, "tip": ""}, {"n": 5, "p": 0, "s": "성격·가치관", "q": "본인을 색깔로 표현한다면?", "sub": "", "k": true, "tip": ""}, {"n": 6, "p": 0, "s": "성격·가치관", "q": "변화를 좋아하시나요?", "sub": "", "k": true, "tip": ""}, {"n": 7, "p": 0, "s": "성격·가치관", "q": "상대를 설득하기 위한 나만의 방법이 있나요?", "sub": "", "k": false, "tip": ""}, {"n": 8, "p": 0, "s": "성격·가치관", "q": "출근길, 빨간불을 기다리면 지각이에요. 주변에 사람도 없다면 어떻게 하실 건가요?", "sub": "", "k": true, "tip": ""}, {"n": 9, "p": 0, "s": "경험·에피소드", "q": "본인이 경험한 (대인관계) 갈등에 대해 짧게 얘기해 주세요.", "sub": "", "k": false, "tip": ""}, {"n": 10, "p": 0, "s": "경험·에피소드", "q": "실수했던 경험과 그때 어떻게 대처했는지 말해 주세요.", "sub": "", "k": false, "tip": ""}, {"n": 11, "p": 0, "s": "경험·에피소드", "q": "목표를 세우고 이뤄냈던 성공적인 경험은?", "sub": "", "k": true, "tip": ""}, {"n": 12, "p": 0, "s": "경험·에피소드", "q": "생각이나 가치관이 바뀌게 된 일이 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 13, "p": 0, "s": "경험·에피소드", "q": "혼자 힘으로 문제를 해결했던 경험이 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 14, "p": 0, "s": "경험·에피소드", "q": "손님을 대하며 힘들었던 적이 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 15, "p": 0, "s": "경험·에피소드", "q": "손님의 기분을 바꾼 적이 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 16, "p": 0, "s": "경험·에피소드", "q": "그동안 일하면서 경험했던 직업윤리는?", "sub": "", "k": true, "tip": ""}, {"n": 17, "p": 0, "s": "경험·에피소드", "q": "본인 인생에서 가장 소중한 기억은?", "sub": "(최신 기출 변형)", "k": false, "tip": ""}, {"n": 18, "p": 0, "s": "경험·에피소드", "q": "올해 목표가 뭐였나요? 내년 목표는 무엇인가요?", "sub": "", "k": false, "tip": ""}, {"n": 19, "p": 0, "s": "아이스브레이킹", "q": "지금 입고 온 면접복에 대해 설명하고, 왜 이 옷을 골랐는지 말해 주세요.", "sub": "", "k": true, "tip": ""}, {"n": 20, "p": 0, "s": "아이스브레이킹", "q": "첫 월급을 받으면 어디에 쓰고 싶나요?", "sub": "", "k": true, "tip": ""}, {"n": 21, "p": 0, "s": "아이스브레이킹", "q": "어린 시절 그리운 점은?", "sub": "", "k": true, "tip": ""}, {"n": 22, "p": 0, "s": "아이스브레이킹", "q": "가장 좋아하는 동물과 그 이유는?", "sub": "", "k": true, "tip": ""}, {"n": 23, "p": 0, "s": "아이스브레이킹", "q": "평소 AI를 어떻게 활용하나요?", "sub": "", "k": true, "tip": ""}, {"n": 24, "p": 0, "s": "아이스브레이킹", "q": "영화 속 주인공이 된다면 누가 되고 싶나요?", "sub": "(최신 기출 변형)", "k": false, "tip": ""}, {"n": 25, "p": 0, "s": "아이스브레이킹", "q": "최근 읽은 책과 감명 깊었던 이유를 소개해 주세요.", "sub": "", "k": true, "tip": ""}, {"n": 26, "p": 0, "s": "아이스브레이킹", "q": "면접 끝나고 뭐 하실 건가요?", "sub": "", "k": true, "tip": ""}, {"n": 27, "p": 0, "s": "아이스브레이킹", "q": "엄마랑 같이 가고 싶은 여행지는?", "sub": "", "k": true, "tip": ""}, {"n": 28, "p": 0, "s": "아이스브레이킹", "q": "요즘 관심 갖는 취미는?", "sub": "", "k": false, "tip": ""}, {"n": 29, "p": 0, "s": "돌발·압박", "q": "면접 입장 전으로 돌아가서 챗GPT에게 한 가지만 질문할 수 있다면, 뭐라고 할 건가요?", "sub": "", "k": false, "tip": ""}, {"n": 30, "p": 0, "s": "돌발·압박", "q": "옆 지원자를 칭찬해 보세요.", "sub": "", "k": false, "tip": ""}, {"n": 31, "p": 0, "s": "돌발·압박", "q": "만약 죽는다면, 영혼이 소멸된다고 믿나요? 죽음이 끝이라고 믿나요?", "sub": "", "k": true, "tip": ""}, {"n": 32, "p": 0, "s": "돌발·압박", "q": "\"제가 한 말은 그런 뜻이 아닌데요? 다시 답변해 보세요.\"", "sub": "(실제 면접 상황 · 당황하지 않는 연습 필요)", "k": false, "tip": ""}, {"n": 33, "p": 1, "s": "지원동기·준비과정", "q": "승무원을 꿈꾸게 된 계기가 된 대외 활동이나 경험은?", "sub": "", "k": false, "tip": ""}, {"n": 34, "p": 1, "s": "지원동기·준비과정", "q": "열차나 크루즈 승무원이 아닌, 왜 항공 객실승무원이 되고 싶나요?", "sub": "", "k": false, "tip": ""}, {"n": 35, "p": 1, "s": "지원동기·준비과정", "q": "승무원 준비 중 나를 가장 응원해 준 사람은 누구인가요?", "sub": "", "k": false, "tip": ""}, {"n": 36, "p": 1, "s": "지원동기·준비과정", "q": "승무원 준비를 하면서 가장 힘들었던 점은?", "sub": "", "k": false, "tip": ""}, {"n": 37, "p": 1, "s": "지원동기·준비과정", "q": "이번이 몇 번째 지원인가요?", "sub": "", "k": false, "tip": ""}, {"n": 38, "p": 1, "s": "지원동기·준비과정", "q": "지난 면접에서 아쉬웠던 점은?", "sub": "", "k": false, "tip": ""}, {"n": 39, "p": 1, "s": "지원동기·준비과정", "q": "지금 직장 좋아 보이는데, 굳이 왜 이직하려고 하세요?", "sub": "", "k": true, "tip": ""}, {"n": 40, "p": 1, "s": "지원동기·준비과정", "q": "가족이 승무원 하는 걸 반대한다면 어떻게 하실 건가요?", "sub": "", "k": true, "tip": ""}, {"n": 41, "p": 1, "s": "지원동기·준비과정", "q": "승무원이 안 된다면 어떤 일을 할 생각이신가요?", "sub": "", "k": false, "tip": "🔁 9월·11월 두 번 나온 빈출 질문"}, {"n": 42, "p": 1, "s": "지원동기·준비과정", "q": "내가 왜 뽑혀야 하나요?", "sub": "", "k": false, "tip": ""}, {"n": 43, "p": 1, "s": "직무 이해", "q": "체력 관리법이 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 44, "p": 1, "s": "직무 이해", "q": "고객 중심 서비스란 무엇일까요?", "sub": "", "k": true, "tip": ""}, {"n": 45, "p": 1, "s": "직무 이해", "q": "승무원의 외모나 복장, 태도가 왜 중요한 것 같나요?", "sub": "", "k": true, "tip": ""}, {"n": 46, "p": 1, "s": "직무 이해", "q": "베이스가 지방(해외)이라면, 이사해서 출근하실 수 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 47, "p": 1, "s": "직무 이해", "q": "STA와 ETA에 대해 설명해 보세요.", "sub": "", "k": false, "tip": "STA는 스케줄상 도착 예정 시각(티켓 예매할 때 나와 있는 도착 시각), ETA는 실제 도착 예상 시각이에요.\n· ex. 인천→오사카 STA 17:05인데 1시간 지연되면, 승무원들은 내리기 전에 \"기장님께서 ETA는 18시라고 하셨어요\"처럼 정보를 공유해요.\n· 지상직 기출이었지만 객실 승무원도 매일 쓰는 용어예요."}, {"n": 48, "p": 1, "s": "입사 후 포부", "q": "승무원이 된다면 어떤 게 좋을 것 같나요?", "sub": "", "k": true, "tip": "⭐ 영어로도 답변 연습하기 (외항사 면접에선 영어로 질문)\n🔁 12월엔 '솔직하게'로 또 나왔어요"}, {"n": 49, "p": 1, "s": "입사 후 포부", "q": "승무원이 된다면, 아직 부족한 점과 극복 방법은?", "sub": "", "k": true, "tip": ""}, {"n": 50, "p": 2, "s": "회사 분석", "q": "다른 회사가 아니라 왜 ○○항공이어야 하나요?", "sub": "", "k": true, "tip": ""}, {"n": 51, "p": 2, "s": "회사 분석", "q": "본인이 우리 회사 사장이라면, 무엇부터 바꾸시겠습니까?", "sub": "", "k": true, "tip": ""}, {"n": 52, "p": 2, "s": "회사 분석", "q": "우리 회사 승무원의 특징이 뭐라고 생각하세요?", "sub": "", "k": false, "tip": ""}, {"n": 53, "p": 2, "s": "회사 분석", "q": "우리 항공사의 기내 서비스에 대해 어떻게 생각하세요?", "sub": "", "k": true, "tip": "⭐ 영어 답변도 준비하기 (외항사 기출)"}, {"n": 54, "p": 2, "s": "회사 분석", "q": "우리 회사에서 가장 멀리 가는 노선이 어디인가요?", "sub": "(선착순 답변)", "k": true, "tip": ""}, {"n": 55, "p": 2, "s": "회사 분석", "q": "우리 항공사 관련 최신 기사 본 거 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 56, "p": 2, "s": "회사 분석", "q": "우리 회사 기사 중 부정적인 뉴스를 봤다면, 공유해 주세요.", "sub": "", "k": true, "tip": ""}, {"n": 57, "p": 2, "s": "브랜드·마케팅", "q": "우리 회사 홈페이지나 앱을 보고 느낀 점은?", "sub": "", "k": true, "tip": ""}, {"n": 58, "p": 2, "s": "브랜드·마케팅", "q": "우리 회사 유튜브 콘텐츠 중 기억에 남는 콘텐츠는?", "sub": "", "k": false, "tip": ""}, {"n": 59, "p": 2, "s": "브랜드·마케팅", "q": "기억에 남는 우리 회사 광고가 있나요?", "sub": "", "k": true, "tip": ""}, {"n": 60, "p": 2, "s": "브랜드·마케팅", "q": "우리 회사와 (우리 회사) 취항지를 연관 지어 얘기해 보세요.", "sub": "", "k": true, "tip": ""}, {"n": 61, "p": 2, "s": "항공업 이해·통합", "q": "FSC와 LCC의 차이는?", "sub": "", "k": false, "tip": ""}, {"n": 62, "p": 2, "s": "항공업 이해·통합", "q": "FSC와 LCC 중 어디를 희망하나요?", "sub": "", "k": false, "tip": ""}, {"n": 63, "p": 2, "s": "항공업 이해·통합", "q": "FSC, LCC, HSC, SSC 각각의 개념은?", "sub": "", "k": false, "tip": ""}, {"n": 64, "p": 2, "s": "항공업 이해·통합", "q": "통합 이후, 고객 입장에서의 장단점은?", "sub": "", "k": true, "tip": ""}, {"n": 65, "p": 2, "s": "항공업 이해·통합", "q": "통합 이후, 회사가 필요로 하는 인재상은 어떨까요?", "sub": "", "k": false, "tip": ""}, {"n": 66, "p": 2, "s": "항공업 이해·통합", "q": "통합 LCC의 본사를 부산에 두면, 뭐가 좋을까요?", "sub": "", "k": false, "tip": ""}, {"n": 67, "p": 3, "s": "서비스·이벤트 제안", "q": "추석을 맞아 항공사에서 할 수 있는 기내 이벤트나 사회 공헌 활동은 뭐가 있을까요?", "sub": "", "k": false, "tip": ""}, {"n": 68, "p": 3, "s": "서비스·이벤트 제안", "q": "어린이 승객을 위한 기념 선물을 제안해 주세요.", "sub": "", "k": true, "tip": ""}, {"n": 69, "p": 3, "s": "서비스·이벤트 제안", "q": "승객에게 추천하고 싶은 K-콘텐츠는?", "sub": "", "k": true, "tip": ""}, {"n": 70, "p": 3, "s": "서비스·이벤트 제안", "q": "장거리 비행 비즈니스 승객을 위한 기내 서비스를 제안해 주세요.", "sub": "", "k": false, "tip": ""}, {"n": 71, "p": 3, "s": "서비스·이벤트 제안", "q": "공항 라운지에 어떤 서비스를 도입하면 좋을지 아이디어를 제안해 주세요.", "sub": "", "k": false, "tip": ""}, {"n": 72, "p": 3, "s": "고객 확대·마케팅", "q": "디지털 이용에 어려움을 겪는 승객이 공항에 직접 오지 않고 항공권을 쉽게 예매할 수 있는 방법을 제안해 주세요.", "sub": "", "k": false, "tip": ""}, {"n": 73, "p": 3, "s": "고객 확대·마케팅", "q": "글로벌 항공사가 되기 위해 외국인 승객을 늘릴 수 있는 방안은?", "sub": "", "k": false, "tip": ""}, {"n": 74, "p": 3, "s": "고객 확대·마케팅", "q": "젠지 세대 이용률을 높이기 위한 마케팅 전략 아이디어가 있다면?", "sub": "", "k": true, "tip": ""}, {"n": 75, "p": 4, "s": "동료·선후배", "q": "입사 후에 선배랑 같은 방 쓰면 불편할 텐데 괜찮은가요?", "sub": "", "k": false, "tip": ""}, {"n": 76, "p": 4, "s": "동료·선후배", "q": "선후배 간 시니어리티를 없애려면 어떻게 해야 할까요?", "sub": "", "k": false, "tip": ""}, {"n": 77, "p": 4, "s": "동료·선후배", "q": "직장 상사와 불화가 있었을 때, 어떻게 대처하셨나요?", "sub": "", "k": true, "tip": ""}, {"n": 78, "p": 4, "s": "동료·선후배", "q": "동료가 실수했을 때, 분위기가 어색해지더라도 바로 말하나요? 아니면 넘어가나요?", "sub": "", "k": true, "tip": ""}, {"n": 79, "p": 4, "s": "기내 상황", "q": "VIP 탑승 시 어떻게 서비스하는 게 좋을까요?", "sub": "(실제 기출 변형)", "k": false, "tip": ""}, {"n": 80, "p": 4, "s": "기내 상황", "q": "승객이 안전벨트 착용을 거부하면 어떻게 하실 건가요?", "sub": "", "k": false, "tip": "⭐ 영어 답변도 준비하기 (외항사 빈출)"}, {"n": 81, "p": 5, "s": "토론 주제", "q": "물에 빠진 임산부, 의사, 노인, 어린이 중 누구를 먼저 구할 건가요?", "sub": "(외항사 discussion 기출 주제)", "k": true, "tip": ""}, {"n": 82, "p": 5, "s": "토론 주제", "q": "여행은 유명 관광지 위주로 vs 낯선 곳에서 다양한 체험 위주로?", "sub": "(토론 면접 기출)", "k": true, "tip": ""}, {"n": 83, "p": 5, "s": "토론 주제", "q": "노키즈존에 대한 의견은?", "sub": "(토론 면접 기출)", "k": true, "tip": ""}, {"n": 84, "p": 5, "s": "시사", "q": "청년 실업이 심각한 이유는?", "sub": "", "k": true, "tip": ""}, {"n": 85, "p": 6, "s": "English Interview", "q": "If you lived in Dubai, you wouldn't be able to attend important family events or holidays in your home country. Would you be okay with that?", "sub": "두바이에 살면 고향의 중요한 가족 행사나 명절을 함께하지 못할 텐데, 괜찮나요?", "k": false, "tip": ""}, {"n": 86, "p": 6, "s": "English Interview", "q": "Name 3 cities our airline flies to.", "sub": "우리 회사 취항 도시 3곳을 말해 보세요.", "k": true, "tip": ""}, {"n": 87, "p": 6, "s": "English Interview", "q": "What would you do if you received bad service?", "sub": "서비스를 제대로 받지 못한다면 어떻게 하실 건가요?", "k": true, "tip": ""}, {"n": 88, "p": 6, "s": "English Interview", "q": "What did you do yesterday?", "sub": "어제 뭐 했어요?", "k": true, "tip": ""}, {"n": 89, "p": 6, "s": "English Interview", "q": "What are your responsibilities at home?", "sub": "집에서 맡고 있는 역할은 뭔가요? (외항사 기출)", "k": true, "tip": ""}, {"n": 90, "p": 6, "s": "English Interview", "q": "Tell me about the latest global issue.", "sub": "최근 국제 이슈를 하나 얘기해 주세요. (외항사 기출)", "k": true, "tip": ""}, {"n": 91, "p": 6, "s": "English Interview", "q": "What is your favorite movie or book?", "sub": "가장 좋아하는 영화나 책은?", "k": true, "tip": ""}, {"n": 92, "p": 6, "s": "English Interview", "q": "Can money buy happiness?", "sub": "돈으로 행복을 살 수 있을까요?", "k": true, "tip": ""}, {"n": 93, "p": 6, "s": "English Interview", "q": "What would you do if you had a superpower?", "sub": "초능력이 생긴다면 뭘 하고 싶나요? (외항사 기출)", "k": true, "tip": ""}, {"n": 94, "p": 6, "s": "외국어 실전", "q": "본인의 전공과 무엇을 배웠는지에 대해 영어로 설명해 보세요.", "sub": "(최신 기출 변형)", "k": false, "tip": ""}]};
 const PARTS = DATA.parts, QS = DATA.qs;
@@ -236,9 +255,10 @@ function draw(){
   if(!cand.length){ p.forEach(q=>seen.delete(q.n)); cand = p.slice(); toast('🎉 한 바퀴 완주! 다시 섞을게요'); }
   const target = cand[Math.floor(Math.random()*cand.length)];
   busy = true; stopTimer(true);
+  const qbox = document.querySelector('.qbox'); qbox.style.height = qbox.offsetHeight+'px'; qbox.style.overflow='hidden';
   const btn = $('draw'); btn.disabled = true; btn.classList.remove('pulse');
   const qEl = $('q'), sub = $('sub'), stamp = $('stamp');
-  qEl.classList.remove('idle','land'); sub.textContent=''; stamp.classList.remove('hit');
+  qEl.classList.remove('idle','land','long'); sub.textContent=''; stamp.classList.remove('hit');
   $('tipbtn').style.display='none'; $('tip').classList.remove('show');
   const route = $('route'); route.classList.remove('flying'); void route.offsetWidth; route.classList.add('flying');
   const delays = []; let d = 40; while(d < 230){ delays.push(d); d *= 1.16; }
@@ -249,7 +269,7 @@ function draw(){
       qEl.textContent = r.q; qEl.classList.remove('spin'); void qEl.offsetWidth; qEl.classList.add('spin');
       setTimeout(tick, delays[i++]);
     } else {
-      qEl.classList.remove('spin'); qEl.textContent = target.q; void qEl.offsetWidth; qEl.classList.add('land');
+      qEl.classList.remove('spin'); qEl.classList.toggle('long', target.q.length > 70); qEl.textContent = target.q; void qEl.offsetWidth; qEl.classList.add('land');
       sub.textContent = target.sub || '';
       const part = PARTS[target.p];
       setFlip($('gate'), part.tab); setTimeout(()=>setFlip($('topic'), target.s), 90); setTimeout(()=>setFlip($('seat'), pad(target.n)), 180);
@@ -257,12 +277,13 @@ function draw(){
       if(target.tip){ $('tip').textContent = target.tip; $('tipbtn').style.display='inline-block'; $('tipbtn').textContent='💡 현직자 TIP 보기'; }
       seen.add(target.n); store.set('rq2_seen', [...seen]); updateLeft();
       current = target; busy = false; btn.disabled = false;
+      qbox.style.height=''; qbox.style.overflow=''; refit();
       btn.innerHTML = '다음 질문 <span>✈️</span>';
     }
   })();
 }
 $('draw').onclick = draw;
-$('tipbtn').onclick = ()=>{ const t=$('tip'); const on=t.classList.toggle('show'); $('tipbtn').textContent = on ? '💡 TIP 접기' : '💡 현직자 TIP 보기'; };
+$('tipbtn').onclick = ()=>{ const t=$('tip'); const on=t.classList.toggle('show'); $('tipbtn').textContent = on ? '💡 TIP 접기' : '💡 현직자 TIP 보기'; refit(); };
 document.addEventListener('keydown', e=>{ if((e.code==='Space'||e.code==='Enter') && e.target.tagName!=='BUTTON' && e.target.tagName!=='A'){ e.preventDefault(); draw(); }});
 
 const DUR = 60; let tLeft = DUR, tInt = null;
@@ -288,6 +309,40 @@ function startTimer(){
 $('timer').onclick = ()=>{ if(tInt){ stopTimer(true); } else { startTimer(); } };
 
 renderChips(); updateLeft();
+
+// ---- fit-to-embed ----
+const FIT_MIN = 0.62;
+const fitBox = document.getElementById('fit'), wrapEl = document.querySelector('.wrap');
+function fit(){
+  const W = document.documentElement.clientWidth || window.innerWidth, H = window.innerHeight;
+  const st = wrapEl.style;
+  st.transform=''; st.width=''; st.maxWidth=''; st.marginLeft=''; st.minHeight='0px';
+  fitBox.classList.remove('scroll'); fitBox.style.height='';
+  let need = wrapEl.offsetHeight;
+  if(need <= H + 1){ st.minHeight=''; return; }
+  const base = Math.min(W, 720);
+  st.maxWidth='none';
+  let s = 1;
+  for(let i=0;i<6;i++){
+    const ns = Math.max(FIT_MIN, Math.min(1, H/need));
+    if(Math.abs(ns-s) < 0.004 && i>0) break;
+    s = ns;
+    const bw = base/s; st.width = bw+'px'; st.marginLeft = ((W-bw)/2)+'px';
+    need = wrapEl.offsetHeight;
+  }
+  s = Math.max(FIT_MIN, Math.min(s, H/need));
+  const bw = base/s; st.width = bw+'px'; st.marginLeft = ((W-bw)/2)+'px';
+  st.minHeight = (H/s)+'px';
+  st.transformOrigin = 'top center'; st.transform = 'scale('+s+')';
+  const vis = wrapEl.offsetHeight*s;
+  if(vis > H + 1){ fitBox.classList.add('scroll'); fitBox.style.height = vis+'px'; }
+}
+let fitRaf = 0;
+function refit(){ cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); }
+window.addEventListener('resize', refit);
+window.addEventListener('load', refit);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+fit();
 </script>
 
 </body></html>
